@@ -57,6 +57,7 @@
             position: relative;
             z-index: 1;
             box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center; /* ⭐ ВСЕ ПО ЦЕНТРУ */
         }
         
         /* Декоративные элементы Ар-деко */
@@ -95,6 +96,7 @@
             text-align: center;
         }
         
+        /* ⭐ ИСПРАВЛЕНО: Имена по центру */
         .names {
             font-size: clamp(2.5rem, 8vw, 4rem);
             font-weight: 600;
@@ -107,16 +109,20 @@
             justify-content: center;
             gap: clamp(5px, 2vw, 15px);
             text-align: center;
+            width: 100%;
         }
         
         .name-part {
             display: inline-block;
+            text-align: center;
         }
         
         .and {
             font-size: clamp(1.5rem, 5vw, 2.5rem);
             color: #bf9e5f;
             font-weight: 400;
+            display: inline-block;
+            text-align: center;
         }
         
         .date {
@@ -129,10 +135,12 @@
             border-bottom: 1px solid #e8e8e8;
             padding: clamp(10px, 2vw, 15px) 0;
             font-style: italic;
+            text-align: center;
         }
         
         .location {
             margin: clamp(20px, 5vw, 30px) 0;
+            text-align: center;
         }
         
         .venue {
@@ -140,12 +148,14 @@
             color: #1a1a1a;
             margin-bottom: 5px;
             font-weight: 500;
+            text-align: center;
         }
         
         .address {
             color: #666;
             font-size: clamp(0.9rem, 3vw, 1rem);
             margin-bottom: 5px;
+            text-align: center;
         }
         
         .time {
@@ -154,6 +164,7 @@
             margin-top: 10px;
             font-weight: 500;
             letter-spacing: 2px;
+            text-align: center;
         }
         
         .divider {
@@ -170,6 +181,7 @@
             font-style: italic;
             line-height: 1.6;
             padding: 0 10px;
+            text-align: center;
         }
         
         .rsvp-text {
@@ -179,6 +191,7 @@
             letter-spacing: 4px;
             font-family: 'Inter', 'Arial', sans-serif;
             text-transform: uppercase;
+            text-align: center;
         }
         
         .phone-btn {
@@ -194,6 +207,8 @@
             font-family: 'Inter', 'Arial', sans-serif;
             width: auto;
             max-width: 100%;
+            margin: 0 auto;
+            text-align: center;
         }
         
         .phone-btn:hover {
@@ -209,6 +224,7 @@
             margin-top: 20px;
             color: #666;
             font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            text-align: center;
         }
         
         .city {
@@ -217,8 +233,10 @@
             font-size: clamp(0.7rem, 2.5vw, 0.8rem);
             letter-spacing: 6px;
             font-family: 'Inter', 'Arial', sans-serif;
+            text-align: center;
         }
         
+        /* ⭐⭐⭐ АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ ⭐⭐⭐ */
         @media (max-width: 600px) {
             .names {
                 flex-direction: column;
@@ -254,12 +272,19 @@
             html { font-size: 12px; }
             .names { font-size: 1.8rem; }
         }
+        
+        h1, h2, h3, p, div, span, a {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
     <div class="card">
         <div class="invite-label">ART DECO WEDDING</div>
         
+        <!-- ⭐ ИСПРАВЛЕНО: Имена по центру -->
         <h1 class="names">
             <span class="name-part">АЙБЕК</span>
             <span class="and">&</span>
