@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Айбек & Айгерим | Ар-деко</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            font-size: 16px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            background: #1a1a1a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            width: 100%;
+            -webkit-text-size-adjust: 100%;
+            position: relative;
+        }
+        
+        /* Геометрический фон */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, rgba(191, 158, 95, 0.05) 0px, rgba(191, 158, 95, 0.05) 2px, transparent 2px, transparent 8px),
+                repeating-linear-gradient(135deg, rgba(191, 158, 95, 0.05) 0px, rgba(191, 158, 95, 0.05) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .card {
+            max-width: 650px;
+            width: 100%;
+            background: white;
+            padding: clamp(30px, 6vw, 50px) clamp(20px, 5vw, 40px);
+            border: 2px solid #bf9e5f;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        /* Декоративные элементы Ар-деко */
+        .card::before,
+        .card::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 2px solid #bf9e5f;
+            opacity: 0.3;
+        }
+        
+        .card::before {
+            top: 10px;
+            left: 10px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .card::after {
+            bottom: 10px;
+            right: 10px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        .invite-label {
+            font-family: 'Inter', 'Arial', sans-serif;
+            font-size: clamp(0.7rem, 2vw, 0.8rem);
+            letter-spacing: 6px;
+            color: #bf9e5f;
+            margin-bottom: clamp(20px, 4vw, 30px);
+            text-transform: uppercase;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .names {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 600;
+            color: #1a1a1a;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(5px, 2vw, 15px);
+            text-align: center;
+        }
+        
+        .name-part {
+            display: inline-block;
+        }
+        
+        .and {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            color: #bf9e5f;
+            font-weight: 400;
+        }
+        
+        .date {
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            color: #bf9e5f;
+            font-weight: 400;
+            margin: clamp(20px, 4vw, 25px) 0;
+            letter-spacing: 4px;
+            border-top: 1px solid #e8e8e8;
+            border-bottom: 1px solid #e8e8e8;
+            padding: clamp(10px, 2vw, 15px) 0;
+            font-style: italic;
+        }
+        
+        .location {
+            margin: clamp(20px, 5vw, 30px) 0;
+        }
+        
+        .venue {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            color: #1a1a1a;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .address {
+            color: #666;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            margin-bottom: 5px;
+        }
+        
+        .time {
+            color: #bf9e5f;
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            margin-top: 10px;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+        
+        .divider {
+            width: clamp(60px, 15vw, 80px);
+            height: 2px;
+            background: #bf9e5f;
+            margin: clamp(20px, 5vw, 30px) auto;
+        }
+        
+        .quote {
+            color: #666;
+            margin-bottom: clamp(20px, 4vw, 25px);
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            font-style: italic;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+        
+        .rsvp-text {
+            color: #1a1a1a;
+            margin-bottom: clamp(20px, 4vw, 25px);
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            letter-spacing: 4px;
+            font-family: 'Inter', 'Arial', sans-serif;
+            text-transform: uppercase;
+        }
+        
+        .phone-btn {
+            display: inline-block;
+            background: #1a1a1a;
+            color: white;
+            padding: clamp(12px, 3vw, 14px) clamp(30px, 8vw, 45px);
+            text-decoration: none;
+            border: 1px solid #bf9e5f;
+            letter-spacing: 4px;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            transition: all 0.3s;
+            font-family: 'Inter', 'Arial', sans-serif;
+            width: auto;
+            max-width: 100%;
+        }
+        
+        .phone-btn:hover {
+            background: #bf9e5f;
+            color: #1a1a1a;
+        }
+        
+        .phone-btn i {
+            margin-right: 8px;
+        }
+        
+        .contact-person {
+            margin-top: 20px;
+            color: #666;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+        }
+        
+        .city {
+            margin-top: clamp(20px, 5vw, 30px);
+            color: #bf9e5f;
+            font-size: clamp(0.7rem, 2.5vw, 0.8rem);
+            letter-spacing: 6px;
+            font-family: 'Inter', 'Arial', sans-serif;
+        }
+        
+        @media (max-width: 600px) {
+            .names {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .and {
+                display: block;
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            .phone-btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            html { font-size: 14px; }
+            .names { font-size: 2.2rem; }
+            .and { font-size: 1.5rem; }
+            .date { font-size: 1.2rem; }
+            .venue { font-size: 1.2rem; }
+        }
+        
+        @media (max-width: 360px) {
+            html { font-size: 13px; }
+            .names { font-size: 2rem; }
+            .and { font-size: 1.4rem; }
+        }
+        
+        @media (max-width: 320px) {
+            html { font-size: 12px; }
+            .names { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="invite-label">ART DECO WEDDING</div>
+        
+        <h1 class="names">
+            <span class="name-part">АЙБЕК</span>
+            <span class="and">&</span>
+            <span class="name-part">АЙГЕРИМ</span>
+        </h1>
+        
+        <div class="date">26 ИЮНЯ 2026</div>
+        
+        <div class="location">
+            <div class="venue">ОТЕЛЬ «РОЯЛЬ»</div>
+            <div class="address">г. Алматы, пр. Достык, 150</div>
+            <div class="time">СБОР ГОСТЕЙ В 18:00</div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="quote">
+            «Элегантность вне времени»
+        </div>
+        
+        <div class="rsvp-text">ПОДТВЕРДИТЕ ПРИСУТСТВИЕ</div>
+        
+        <a href="tel:+77771234567" class="phone-btn">
+            <i class="fas fa-phone-alt"></i> ПОЗВОНИТЬ
+        </a>
+        
+        <div class="contact-person">
+            Айгуль (организатор): +7 (777) 123-45-67
+        </div>
+        
+        <div class="city">
+            АЛМАТЫ • 2026
+        </div>
+    </div>
+</body>
+</html>
